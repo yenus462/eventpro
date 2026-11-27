@@ -1,0 +1,131 @@
+// Prisma schema for EventPro
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ATTENDEE
+  ORGANIZER
+  ADMIN
+}
+
+enum EventStatus {
+  DRAFT
+  PUBLISHED
+  CANCELLED
+}
+
+enum OrderStatus {
+  PAID
+  CANCELLED
+}
+
+model User {
+  id           Int      @id @default(autoincrement())
+  name         String
+  email        String   @unique
+  passwordHash String
+  phone        String?
+  role         Role     @default(ATTENDEE)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  events       Event[]
+  orders       Order[]
+}
+
+model Category {
+  id     Int     @id @default(autoincrement())
+  name   String  @unique
+  events Event[]
+}
+
+model Event {
+  id           Int          @id @default(autoincrement())
+  title        String
+  description  String
+  venue        String
+  city         String
+  imageUrl     String?
+  startsAt     DateTime
+  endsAt       DateTime
+  status       EventStatus  @default(DRAFT)
+  organizerId  Int
+  organizer    User         @relation(fields: [organizerId], references: [id], onDelete: Restrict)
+  categoryId   Int
+  category     Category     @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  ticketTypes  TicketType[]
+  orders       Order[]
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+
+  @@index([status, startsAt])
+  @@index([organizerId])
+  @@index([categoryId])
+}
+
+// A kind of ticket for one event, for example "General" or "VIP".
+// capacity = how many can be sold in total, sold = how many are sold now.
+model TicketType {
+  id         Int         @id @default(autoincrement())
+  eventId    Int
+  event      Event       @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  name       String
+  priceCents Int
+  capacity   Int
+  sold       Int         @default(0)
+  saleStart  DateTime
+  saleEnd    DateTime
+  orderItems OrderItem[]
+  tickets    Ticket[]
+
+  @@index([eventId])
+}
+
+model Order {
+  id           Int         @id @default(autoincrement())
+  userId       Int
+  user         User        @relation(fields: [userId], references: [id], onDelete: Restrict)
+  eventId      Int
+  event        Event       @relation(fields: [eventId], references: [id], onDelete: Restrict)
+  status       OrderStatus @default(PAID)
+  totalCents   Int
+  createdAt    DateTime    @default(now())
+  cancelledAt  DateTime?
+  items        OrderItem[]
+  tickets      Ticket[]
+
+  @@index([userId])
+  @@index([eventId])
+}
+
+// One line of an order: "3 x General at 10.00 each"
+model OrderItem {
+  id               Int        @id @default(autoincrement())
+  orderId          Int
+  order            Order      @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  ticketTypeId     Int
+  ticketType       TicketType @relation(fields: [ticketTypeId], references: [id], onDelete: Restrict)
+  quantity         Int
+  unitPriceCents   Int
+}
+
+// One row per individual ticket. The QR code contains "code".
+model Ticket {
+  id           Int        @id @default(autoincrement())
+  code         String     @unique
+  orderId      Int
+  order        Order      @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  ticketTypeId Int
+  ticketType   TicketType @relation(fields: [ticketTypeId], references: [id], onDelete: Restrict)
+  checkedInAt  DateTime?
+  createdAt    DateTime   @default(now())
+
+  @@index([orderId])
+  @@index([ticketTypeId])
+}
