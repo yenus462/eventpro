@@ -1,0 +1,18 @@
+# Libraries downloaded by npm (rebuilt with "npm install")
+node_modules/
+
+# Secret settings such as database passwords
+.env
+
+# Build output
+dist/
+build/
+
+# Local tool files that may contain tokens
+.postman/
+postman/
+
+# Operating system and editor files
+.DS_Store
+Thumbs.db
+*.log
