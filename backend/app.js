@@ -6,6 +6,7 @@ const cors = require("cors");
 const { apiLimiter } = require("./middleware/rateLimiters");
 const { notFound, errorHandler } = require("./middleware/errorHandler");
 const healthRoutes = require("./routes/healthRoutes");
+const authRoutes = require("./routes/authRoutes");
 
 const app = express();
 
@@ -17,7 +18,6 @@ app.set("trust proxy", 1);
 app.use(helmet());
 
 // Only our frontend may call this API from a browser.
-// A trailing slash is removed, because browsers send the origin without one.
 const frontendUrl = (process.env.FRONTEND_URL || "http://localhost:5173").replace(/\/+$/, "");
 app.use(cors({ origin: frontendUrl }));
 
@@ -35,7 +35,9 @@ app.use("/api/health", healthRoutes);
 // Everything else under /api shares the general rate limit
 app.use("/api", apiLimiter);
 
-// Task 4 onward adds routes here
+app.use("/api/auth", authRoutes);
+
+// Later tasks add routes here
 
 // These two must stay last
 app.use(notFound);
