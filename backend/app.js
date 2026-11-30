@@ -10,6 +10,7 @@ const authRoutes = require("./routes/authRoutes");
 const categoryRoutes = require("./routes/categoryRoutes");
 const eventRoutes = require("./routes/eventRoutes");
 const organizerRoutes = require("./routes/organizerRoutes");
+const orderRoutes = require("./routes/orderRoutes");
 
 const app = express();
 
@@ -45,6 +46,9 @@ app.use("/api/events", eventRoutes);
 
 // Organizer routes (the router itself requires login and the ORGANIZER role)
 app.use("/api/organizer", organizerRoutes);
+
+// Attendee order routes (the router itself requires login and the ATTENDEE role)
+app.use("/api/orders", orderRoutes);
 
 // Later tasks add routes here
 
