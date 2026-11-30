@@ -8,7 +8,8 @@
     "start": "node server.js",
     "dev": "node --watch server.js",
     "check:auth": "node scripts/testAuth.js",
-    "check:events": "node scripts/testEvents.js"
+    "check:events": "node scripts/testEvents.js",
+    "check:organizer": "node scripts/testOrganizer.js"
   },
   "keywords": [],
   "author": "",
