@@ -9,7 +9,8 @@
     "dev": "node --watch server.js",
     "check:auth": "node scripts/testAuth.js",
     "check:events": "node scripts/testEvents.js",
-    "check:organizer": "node scripts/testOrganizer.js"
+    "check:organizer": "node scripts/testOrganizer.js",
+    "check:orders": "node scripts/testOrders.js"
   },
   "keywords": [],
   "author": "",
