@@ -7,6 +7,8 @@ const { apiLimiter } = require("./middleware/rateLimiters");
 const { notFound, errorHandler } = require("./middleware/errorHandler");
 const healthRoutes = require("./routes/healthRoutes");
 const authRoutes = require("./routes/authRoutes");
+const categoryRoutes = require("./routes/categoryRoutes");
+const eventRoutes = require("./routes/eventRoutes");
 
 const app = express();
 
@@ -35,7 +37,10 @@ app.use("/api/health", healthRoutes);
 // Everything else under /api shares the general rate limit
 app.use("/api", apiLimiter);
 
+// Auth and public routes
 app.use("/api/auth", authRoutes);
+app.use("/api/categories", categoryRoutes);
+app.use("/api/events", eventRoutes);
 
 // Later tasks add routes here
 
