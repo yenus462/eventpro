@@ -1,5 +1,5 @@
 const express = require("express");
-const { createOrder, listMyOrders, getMyOrder } = require("../controllers/orderController");
+const { createOrder, listMyOrders, getMyOrder, cancelOrder } = require("../controllers/orderController");
 const authenticate = require("../middleware/authenticate");
 const requireRole = require("../middleware/requireRole");
 
@@ -11,5 +11,6 @@ router.use(authenticate, requireRole("ATTENDEE"));
 router.post("/", createOrder);
 router.get("/me", listMyOrders);
 router.get("/:id", getMyOrder);
+router.post("/:id/cancel", cancelOrder);
 
 module.exports = router;

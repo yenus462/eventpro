@@ -4,6 +4,7 @@ const AppError = require("../lib/AppError");
 const { parseId } = require("../lib/validators");
 const { validateOrder } = require("../lib/orderValidators");
 const { orderSelect } = require("../lib/orderFields");
+const { isBeforeCancelCutoff, CANCEL_CUTOFF_HOURS } = require("../lib/orderRules");
 
 // A unique, hard-to-guess ticket code such as EP-3FA9C01B22D4E7A1
 function newTicketCode() {
@@ -55,7 +56,6 @@ async function createOrder(req, res) {
 
       for (const item of ordered) {
         // THE GUARD (rule 1). This one statement checks the stock and takes it.
-        // If two buyers race for the last ticket, the database lets only one succeed.
         const changed = await tx.$executeRaw`
           UPDATE "TicketType"
           SET "sold" = "sold" + ${item.quantity}::int
@@ -66,14 +66,12 @@ async function createOrder(req, res) {
             AND "saleEnd" >= (NOW() AT TIME ZONE 'UTC')
         `;
         if (changed !== 1) {
-          // Throwing here undoes every earlier line of this order
           throw new AppError(
             "Sorry, those tickets were just taken or are no longer on sale. Please try again.",
             409
           );
         }
 
-        // The row is locked by the update above, so this price cannot change under us
         const type = await tx.ticketType.findUnique({
           where: { id: item.ticketTypeId },
           select: { priceCents: true },
@@ -99,7 +97,6 @@ async function createOrder(req, res) {
         select: { id: true },
       });
 
-      // One ticket row per ticket bought
       const tickets = [];
       for (const line of lines) {
         for (let i = 0; i < line.quantity; i++) {
@@ -141,4 +138,65 @@ async function getMyOrder(req, res) {
   res.json({ order });
 }
 
-module.exports = { createOrder, listMyOrders, getMyOrder };
+// POST /api/orders/:id/cancel
+async function cancelOrder(req, res) {
+  const id = parseId(req.params.id);
+  if (!id) throw new AppError("Order id must be a positive whole number.", 400);
+
+  const order = await prisma.order.findFirst({
+    where: { id, userId: req.user.id },
+    select: {
+      id: true,
+      status: true,
+      totalCents: true,
+      event: { select: { startsAt: true, status: true } },
+      items: { select: { ticketTypeId: true, quantity: true } },
+      tickets: { select: { checkedInAt: true } },
+    },
+  });
+  if (!order) throw new AppError("Order not found.", 404);
+
+  if (order.status !== "PAID") throw new AppError("This order is already cancelled.", 409);
+
+  if (order.tickets.some((t) => t.checkedInAt)) {
+    throw new AppError("Some tickets of this order were already used, so it cannot be cancelled.", 409);
+  }
+
+  // Rule 5: 24-hour cut-off. If the organizer cancelled the event, buyers may always cancel.
+  const eventCancelled = order.event.status === "CANCELLED";
+  if (!eventCancelled && !isBeforeCancelCutoff(order.event.startsAt)) {
+    throw new AppError(
+      "Orders can only be cancelled up to " + CANCEL_CUTOFF_HOURS + " hours before the event starts.",
+      409
+    );
+  }
+
+  await prisma.$transaction(async (tx) => {
+    // Only the first cancel wins. If two clicks race, the second changes 0 rows.
+    const changed = await tx.order.updateMany({
+      where: { id: order.id, status: "PAID" },
+      data: { status: "CANCELLED", cancelledAt: new Date() },
+    });
+    if (changed.count !== 1) {
+      throw new AppError("This order was just cancelled.", 409);
+    }
+
+    // Give the tickets back to stock. "sold" can never go below zero.
+    for (const item of order.items) {
+      await tx.$executeRaw`
+        UPDATE "TicketType"
+        SET "sold" = GREATEST("sold" - ${item.quantity}::int, 0)
+        WHERE "id" = ${item.ticketTypeId}
+      `;
+    }
+  });
+
+  const updated = await prisma.order.findUnique({ where: { id: order.id }, select: orderSelect });
+  res.json({
+    order: updated,
+    refundCents: order.totalCents,
+    message: "Order cancelled. The refund is simulated, so no real money moved.",
+  });
+}
+
+module.exports = { createOrder, listMyOrders, getMyOrder, cancelOrder };
