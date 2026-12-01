@@ -14,7 +14,8 @@
     "check:tickets": "node scripts/testTickets.js",
     "check:cancel": "node scripts/testCancel.js",
     "check:checkin": "node scripts/testCheckin.js",
-    "check:analytics": "node scripts/testAnalytics.js"
+    "check:analytics": "node scripts/testAnalytics.js",
+    "check:admin": "node scripts/testAdmin.js"
   },
   "keywords": [],
   "author": "",
