@@ -13,7 +13,8 @@
     "check:orders": "node scripts/testOrders.js",
     "check:tickets": "node scripts/testTickets.js",
     "check:cancel": "node scripts/testCancel.js",
-    "check:checkin": "node scripts/testCheckin.js"
+    "check:checkin": "node scripts/testCheckin.js",
+    "check:analytics": "node scripts/testAnalytics.js"
   },
   "keywords": [],
   "author": "",
