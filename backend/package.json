@@ -11,7 +11,8 @@
     "check:events": "node scripts/testEvents.js",
     "check:organizer": "node scripts/testOrganizer.js",
     "check:orders": "node scripts/testOrders.js",
-    "check:tickets": "node scripts/testTickets.js"
+    "check:tickets": "node scripts/testTickets.js",
+    "check:cancel": "node scripts/testCancel.js"
   },
   "keywords": [],
   "author": "",
