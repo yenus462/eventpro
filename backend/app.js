@@ -5,6 +5,8 @@ const cors = require("cors");
 
 const { apiLimiter } = require("./middleware/rateLimiters");
 const { notFound, errorHandler } = require("./middleware/errorHandler");
+const authenticate = require("./middleware/authenticate");
+const requireRole = require("./middleware/requireRole");
 const healthRoutes = require("./routes/healthRoutes");
 const authRoutes = require("./routes/authRoutes");
 const categoryRoutes = require("./routes/categoryRoutes");
@@ -14,6 +16,9 @@ const checkInRoutes = require("./routes/checkInRoutes");
 const organizerAnalyticsRoutes = require("./routes/organizerAnalyticsRoutes");
 const orderRoutes = require("./routes/orderRoutes");
 const ticketRoutes = require("./routes/ticketRoutes");
+const adminCategoryRoutes = require("./routes/adminCategoryRoutes");
+const adminEventRoutes = require("./routes/adminEventRoutes");
+const adminStatsRoutes = require("./routes/adminStatsRoutes");
 
 const app = express();
 
@@ -56,7 +61,11 @@ app.use("/api/organizer", organizerAnalyticsRoutes);
 app.use("/api/orders", orderRoutes);
 app.use("/api/tickets", ticketRoutes);
 
-// Later tasks add routes here
+// Admin routes: one guard protects everything under /api/admin
+app.use("/api/admin", authenticate, requireRole("ADMIN"));
+app.use("/api/admin/categories", adminCategoryRoutes);
+app.use("/api/admin/events", adminEventRoutes);
+app.use("/api/admin/stats", adminStatsRoutes);
 
 // These two must stay last
 app.use(notFound);
