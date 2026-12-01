@@ -10,7 +10,8 @@
     "check:auth": "node scripts/testAuth.js",
     "check:events": "node scripts/testEvents.js",
     "check:organizer": "node scripts/testOrganizer.js",
-    "check:orders": "node scripts/testOrders.js"
+    "check:orders": "node scripts/testOrders.js",
+    "check:tickets": "node scripts/testTickets.js"
   },
   "keywords": [],
   "author": "",
@@ -25,7 +26,8 @@
     "express-rate-limit": "^8.7.5",
     "helmet": "^8.3.0",
     "jsonwebtoken": "^9.0.3",
-    "prisma": "^6.19.3"
+    "prisma": "^6.19.3",
+    "qrcode": "^1.5.4"
   },
   "engines": {
     "node": ">=20"
