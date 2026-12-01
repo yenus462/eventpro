@@ -11,6 +11,7 @@ const categoryRoutes = require("./routes/categoryRoutes");
 const eventRoutes = require("./routes/eventRoutes");
 const organizerRoutes = require("./routes/organizerRoutes");
 const checkInRoutes = require("./routes/checkInRoutes");
+const organizerAnalyticsRoutes = require("./routes/organizerAnalyticsRoutes");
 const orderRoutes = require("./routes/orderRoutes");
 const ticketRoutes = require("./routes/ticketRoutes");
 
@@ -49,6 +50,7 @@ app.use("/api/events", eventRoutes);
 // Organizer routes (each route requires login and the ORGANIZER role)
 app.use("/api/organizer", organizerRoutes);
 app.use("/api/organizer", checkInRoutes);
+app.use("/api/organizer", organizerAnalyticsRoutes);
 
 // Attendee routes (each router requires login and the ATTENDEE role)
 app.use("/api/orders", orderRoutes);
