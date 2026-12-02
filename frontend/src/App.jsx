@@ -8,6 +8,9 @@ import EventDetails from "./pages/EventDetails";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 import Profile from "./pages/Profile";
+import Checkout from "./pages/Checkout";
+import OrderDetails from "./pages/OrderDetails";
+import MyTickets from "./pages/MyTickets";
 import ComingSoon from "./pages/ComingSoon";
 import NotFound from "./pages/NotFound";
 
@@ -40,12 +43,20 @@ function App() {
             }
           />
 
-          {/* Attendee pages, built in Task 16 */}
+          {/* Attendee pages */}
           <Route
             path="/events/:id/checkout"
             element={
               <ProtectedRoute roles={ATTENDEE}>
-                <ComingSoon title="Checkout" />
+                <Checkout />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/orders/:id"
+            element={
+              <ProtectedRoute roles={ATTENDEE}>
+                <OrderDetails />
               </ProtectedRoute>
             }
           />
@@ -53,7 +64,7 @@ function App() {
             path="/my-tickets"
             element={
               <ProtectedRoute roles={ATTENDEE}>
-                <ComingSoon title="My tickets" />
+                <MyTickets />
               </ProtectedRoute>
             }
           />
