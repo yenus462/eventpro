@@ -1,0 +1,120 @@
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px clamp(16px, 4vw, 40px);
+  background-color: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+}
+
+.navbar-brand {
+  display: inline-flex;
+}
+
+.navbar-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+}
+
+.navbar-links a {
+  padding: 8px 14px;
+  border-radius: 999px;
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.navbar-links a:hover,
+.navbar-links a.active {
+  background-color: var(--primary-light);
+  color: var(--primary);
+}
+
+.navbar-links a.navbar-user {
+  max-width: 180px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--navy);
+}
+
+.navbar-links a.navbar-cta {
+  margin-left: 6px;
+  padding: 10px 20px;
+  background-color: var(--accent);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(249, 115, 22, 0.3);
+}
+
+.navbar-links a.navbar-cta:hover {
+  background-color: var(--accent-dark);
+  color: #ffffff;
+}
+
+.navbar-logout {
+  padding: 8px 16px;
+  background-color: transparent;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.navbar-logout:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+/* The menu button only exists on small screens */
+.navbar-toggle {
+  display: none;
+  padding: 8px 16px;
+  background-color: var(--primary-light);
+  color: var(--primary);
+  border: none;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+@media (max-width: 860px) {
+  .navbar-toggle {
+    display: inline-block;
+  }
+
+  .navbar-links {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+    padding: 8px 0 6px;
+  }
+
+  .navbar-links.open {
+    display: flex;
+  }
+
+  .navbar-links a,
+  .navbar-logout {
+    text-align: center;
+  }
+
+  .navbar-links a.navbar-cta {
+    margin-left: 0;
+  }
+
+  .navbar-links a.navbar-user {
+    max-width: none;
+  }
+}
