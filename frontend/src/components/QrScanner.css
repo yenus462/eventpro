@@ -1,0 +1,22 @@
+.qr-box {
+  width: 100%;
+  max-width: 440px;
+  min-height: 240px;
+  margin: 0 auto;
+  overflow: hidden;
+  background-color: #0f172a;
+  border-radius: var(--radius);
+}
+
+.qr-hint {
+  margin-top: 10px;
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.qr-actions {
+  display: flex;
+  justify-content: center;
+  margin-top: 12px;
+}
