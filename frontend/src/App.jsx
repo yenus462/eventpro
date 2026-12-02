@@ -3,6 +3,8 @@ import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import ProtectedRoute from "./components/ProtectedRoute";
 import Home from "./pages/Home";
+import Events from "./pages/Events";
+import EventDetails from "./pages/EventDetails";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 import Profile from "./pages/Profile";
@@ -24,12 +26,10 @@ function App() {
       <main id="main-content" className="app-main">
         <Routes>
           <Route path="/" element={<Home />} />
+          <Route path="/events" element={<Events />} />
+          <Route path="/events/:id" element={<EventDetails />} />
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
-
-          {/* Public pages, built in Task 15 */}
-          <Route path="/events" element={<ComingSoon title="Events" />} />
-          <Route path="/events/:id" element={<ComingSoon title="Event details" />} />
 
           <Route
             path="/profile"
