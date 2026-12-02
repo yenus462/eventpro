@@ -15,7 +15,9 @@
     "check:cancel": "node scripts/testCancel.js",
     "check:checkin": "node scripts/testCheckin.js",
     "check:analytics": "node scripts/testAnalytics.js",
-    "check:admin": "node scripts/testAdmin.js"
+    "check:admin": "node scripts/testAdmin.js",
+    "check:security": "node scripts/testSecurity.js",
+    "check:all": "node scripts/runAllChecks.js"
   },
   "keywords": [],
   "author": "",
