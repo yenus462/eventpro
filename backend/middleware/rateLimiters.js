@@ -1,20 +1,22 @@
 require("dotenv").config();
 const rateLimit = require("express-rate-limit");
 
-// Login and register attempts allowed per 15 minutes per IP.
-// Production keeps the default of 10. For local testing, set AUTH_RATE_LIMIT in .env.
+// Login and register attempts allowed per 15 minutes per IP (production default: 10).
 const authLimit = Number(process.env.AUTH_RATE_LIMIT) || 10;
 
-// General limit for the whole API: 300 requests per 15 minutes per IP
+// Requests allowed for the whole API per 15 minutes per IP (production default: 300).
+// For local testing, set API_RATE_LIMIT in .env, because the check scripts send many requests.
+const apiLimit = Number(process.env.API_RATE_LIMIT) || 300;
+
 const apiLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
-  limit: 300,
+  limit: apiLimit,
   standardHeaders: "draft-7",
   legacyHeaders: false,
   message: { error: { message: "Too many requests. Please try again later." } },
 });
 
-// Strict limit for login and register (used in Task 4)
+// Strict limit for login and register
 const authLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
   limit: authLimit,
@@ -25,4 +27,4 @@ const authLimiter = rateLimit({
   },
 });
 
-module.exports = { apiLimiter, authLimiter, authLimit };
+module.exports = { apiLimiter, authLimiter, authLimit, apiLimit };
