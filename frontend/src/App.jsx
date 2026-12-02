@@ -14,6 +14,7 @@ import MyTickets from "./pages/MyTickets";
 import OrganizerDashboard from "./pages/OrganizerDashboard";
 import OrganizerEventNew from "./pages/OrganizerEventNew";
 import OrganizerEvent from "./pages/OrganizerEvent";
+import CheckIn from "./pages/CheckIn";
 import ComingSoon from "./pages/ComingSoon";
 import NotFound from "./pages/NotFound";
 
@@ -101,7 +102,7 @@ function App() {
             path="/organizer/check-in"
             element={
               <ProtectedRoute roles={ORGANIZER}>
-                <ComingSoon title="Check-in" />
+                <CheckIn />
               </ProtectedRoute>
             }
           />
