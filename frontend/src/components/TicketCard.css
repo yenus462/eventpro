@@ -1,0 +1,73 @@
+.tcard {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 20px;
+  padding: 20px;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 6px solid var(--primary);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+}
+
+.tcard-used,
+.tcard-expired {
+  border-left-color: #94a3b8;
+}
+
+.tcard-cancelled {
+  border-left-color: var(--danger);
+  opacity: 0.75;
+}
+
+.tcard-info h3 {
+  margin-bottom: 4px;
+  font-size: 1.1rem;
+}
+
+.tcard-meta {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.tcard-type {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.tcard-code {
+  margin-top: 6px;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+  color: var(--navy);
+  word-break: break-all;
+}
+
+.tcard-qr {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-width: 200px;
+}
+
+.tcard-qr img {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background-color: #ffffff;
+}
+
+@media (max-width: 640px) {
+  .tcard {
+    grid-template-columns: 1fr;
+  }
+
+  .tcard-qr {
+    align-items: flex-start;
+  }
+}
