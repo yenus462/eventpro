@@ -1,0 +1,127 @@
+.events-hero {
+  padding: 48px 0 56px;
+  background: linear-gradient(135deg, var(--navy), var(--primary));
+}
+
+.events-hero h1 {
+  color: #ffffff;
+  font-size: clamp(1.8rem, 4vw, 2.4rem);
+}
+
+.events-hero p {
+  margin-top: 8px;
+  color: #c7d2fe;
+}
+
+.events-body {
+  margin-top: -32px;
+}
+
+.filters {
+  padding: 20px;
+  margin-bottom: 24px;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.filters-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 16px;
+  border: 1px solid #cbd5e1;
+  border-radius: 999px;
+  color: var(--muted);
+}
+
+.filters-search input {
+  flex: 1;
+  padding: 12px 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--text);
+}
+
+.filters-search:focus-within {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.15);
+}
+
+.filters-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 14px;
+  margin-top: 16px;
+  align-items: end;
+}
+
+.filter-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.filter-field label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.filter-field input,
+.filter-field select {
+  padding: 9px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  background-color: #ffffff;
+  color: var(--text);
+}
+
+.filter-field input:focus,
+.filter-field select:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.15);
+}
+
+.filter-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 10px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.filters-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.events-count {
+  margin-bottom: 16px;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.events-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 24px;
+}
+
+.events-empty {
+  padding: 48px 24px;
+  text-align: center;
+  background-color: var(--surface);
+  border: 1px dashed #cbd5e1;
+  border-radius: var(--radius);
+}
+
+.events-empty p {
+  margin: 8px 0 16px;
+  color: var(--muted);
+}
