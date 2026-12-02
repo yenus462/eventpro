@@ -11,6 +11,9 @@ import Profile from "./pages/Profile";
 import Checkout from "./pages/Checkout";
 import OrderDetails from "./pages/OrderDetails";
 import MyTickets from "./pages/MyTickets";
+import OrganizerDashboard from "./pages/OrganizerDashboard";
+import OrganizerEventNew from "./pages/OrganizerEventNew";
+import OrganizerEvent from "./pages/OrganizerEvent";
 import ComingSoon from "./pages/ComingSoon";
 import NotFound from "./pages/NotFound";
 
@@ -69,12 +72,28 @@ function App() {
             }
           />
 
-          {/* Organizer pages, built in Tasks 17 and 18 */}
+          {/* Organizer pages */}
           <Route
             path="/organizer"
             element={
               <ProtectedRoute roles={ORGANIZER}>
-                <ComingSoon title="Organizer dashboard" />
+                <OrganizerDashboard />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/organizer/events/new"
+            element={
+              <ProtectedRoute roles={ORGANIZER}>
+                <OrganizerEventNew />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/organizer/events/:id"
+            element={
+              <ProtectedRoute roles={ORGANIZER}>
+                <OrganizerEvent />
               </ProtectedRoute>
             }
           />
