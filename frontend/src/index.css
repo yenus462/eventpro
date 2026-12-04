@@ -27,12 +27,21 @@
   box-sizing: border-box;
 }
 
+/* Anchor jumps and focus never hide under the sticky navbar */
+html {
+  scroll-padding-top: 88px;
+}
+
 body {
   font-family: "Inter", "Segoe UI", Roboto, Arial, sans-serif;
   background-color: var(--bg);
   color: var(--text);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background-color: #c7d2fe;
 }
 
 h1,
@@ -81,6 +90,11 @@ img {
   flex: 1;
 }
 
+/* The main area receives focus after a page change, but it needs no outline */
+.app-main:focus {
+  outline: none;
+}
+
 .container {
   max-width: 1120px;
   margin: 0 auto;
@@ -101,6 +115,19 @@ img {
 
 .skip-link:focus {
   top: 8px;
+}
+
+/* Text for screen readers only */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 /* ---------- Buttons ---------- */
@@ -230,16 +257,41 @@ input:disabled {
   color: var(--muted);
 }
 
+/* ---------- Small screens ---------- */
 @media (max-width: 600px) {
   .container {
     padding: 0 16px;
   }
 }
 
+/* People who turn animations off in their system settings */
 @media (prefers-reduced-motion: reduce) {
   * {
     animation: none !important;
     transition: none !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* ---------- Printing (for example an order and its tickets) ---------- */
+@media print {
+  .navbar,
+  .footer,
+  .skip-link,
+  .offline-banner,
+  .att-back,
+  .att-tabs,
+  .btn {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff;
+  }
+
+  .card,
+  .tcard {
+    box-shadow: none;
+    break-inside: avoid;
   }
 }
