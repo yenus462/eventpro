@@ -15,7 +15,9 @@ import OrganizerDashboard from "./pages/OrganizerDashboard";
 import OrganizerEventNew from "./pages/OrganizerEventNew";
 import OrganizerEvent from "./pages/OrganizerEvent";
 import CheckIn from "./pages/CheckIn";
-import ComingSoon from "./pages/ComingSoon";
+import AdminDashboard from "./pages/AdminDashboard";
+import AdminEvents from "./pages/AdminEvents";
+import AdminCategories from "./pages/AdminCategories";
 import NotFound from "./pages/NotFound";
 
 const ATTENDEE = ["ATTENDEE"];
@@ -107,12 +109,28 @@ function App() {
             }
           />
 
-          {/* Admin pages, built in Task 19 */}
+          {/* Admin pages */}
           <Route
             path="/admin"
             element={
               <ProtectedRoute roles={ADMIN}>
-                <ComingSoon title="Admin dashboard" />
+                <AdminDashboard />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/admin/events"
+            element={
+              <ProtectedRoute roles={ADMIN}>
+                <AdminEvents />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/admin/categories"
+            element={
+              <ProtectedRoute roles={ADMIN}>
+                <AdminCategories />
               </ProtectedRoute>
             }
           />
