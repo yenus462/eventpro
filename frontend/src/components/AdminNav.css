@@ -1,0 +1,10 @@
+.admin-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.admin-nav .tab {
+  display: inline-block;
+}
