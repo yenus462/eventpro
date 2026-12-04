@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, NavLink, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/useAuth";
 import Logo from "./Logo";
@@ -13,6 +13,16 @@ function Navbar() {
   const [open, setOpen] = useState(false);
 
   const closeMenu = () => setOpen(false);
+
+  // Escape closes the mobile menu
+  useEffect(() => {
+    if (!open) return undefined;
+    const onKey = (event) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [open]);
 
   const handleLogout = () => {
     closeMenu();
